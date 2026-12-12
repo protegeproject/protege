@@ -21,7 +21,7 @@ public class EntityBannerFormatterImpl implements EntityBannerFormatter {
     @Override
     public String formatBanner(@Nonnull OWLEntity entity, @Nonnull OWLEditorKit editorKit) {
         String rendering = editorKit.getOWLModelManager().getRendering(entity);
-        String unescapedRendering = RenderingEscapeUtils.unescape(rendering);
+        String unescapedRendering = RenderingEscapeUtils.unescape(rendering).replaceAll("<", "&lt;").replaceAll(">", "&gt;");
         String iri = entity.getIRI().toString();
         String oboStyleId = "";
         Matcher oboIdMatcher = OBO_STYLE_ID_PATTERN.matcher(iri);
